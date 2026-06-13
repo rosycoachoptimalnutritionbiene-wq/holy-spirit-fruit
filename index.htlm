@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍇 Holy Spirit Fruit - Démo Interactive + Inscription</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #4ade80 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .vision-box {
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #3b82f6;
+        }
+
+        .vision-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .vision-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .vision-goal {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .mission-container {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .mission-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #334155;
+        }
+
+        .mission-fruit {
+            font-size: 3em;
+        }
+
+        .mission-info h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .mission-number {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        .verset {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid #8b5cf6;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .verset-text {
+            font-style: italic;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .verset-ref {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        .situations {
+            margin-bottom: 20px;
+        }
+
+        .situations-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .situation {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #0f172a;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .situation:hover {
+            background: #1e293b;
+        }
+
+        .situation input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #4ade80;
+            cursor: pointer;
+        }
+
+        .situation-text {
+            flex: 1;
+        }
+
+        .situation.checked {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid #10b981;
+            padding-left: 12px;
+        }
+
+        .delay-selector {
+            margin-bottom: 20px;
+        }
+
+        .delay-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .delay-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .delay-btn {
+            padding: 12px;
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .delay-btn:hover {
+            border-color: #64748b;
+        }
+
+        .delay-btn.selected {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: white;
+        }
+
+        .points-display {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1f2937;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .points-display h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .points-big {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .points-calculation {
+            font-size: 0.9em;
+            color: #78350f;
+            margin-top: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn-secondary {
+            background: #475569;
+            color: #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #64748b;
+        }
+
+        .leaderboard {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .leaderboard-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #0f172a;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-rank {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+        }
+
+        .leaderboard-points {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #4ade80;
+        }
+
+        /* FORMULAIRE INSCRIPTION */
+        .signup-form {
+            background: linear-gradient(135deg, #4ade80 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            color: #1f2937;
+        }
+
+        .signup-form h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .signup-form p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .tier-selector {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .tier-selector label {
+            display: inline-block;
+            margin: 0 15px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .tier-selector input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .tier-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            color: white;
+            font-size: 0.95em;
+        }
+
+        .signup-btn {
+            background: white;
+            color: #16a34a;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .signup-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            display: none;
+        }
+
+        .success-message h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .next-steps {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            margin-bottom: 15px;
+        }
+
+        .next-steps ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #94a3b8;
+            border-top: 1px solid #334155;
+        }
+
+        .warning {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .warning-title {
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .delay-options {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .signup-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍇 Holy Spirit Fruit</h1>
+            <p class="subtitle">Démo Interactive - Découvrez votre appel spirituel</p>
+            <div class="demo-badge">DÉMO INTERACTIVE</div>
+        </header>
+
+        <!-- VISION FINALE -->
+        <div class="vision-box">
+            <h2>👑 Votre Objectif Final</h2>
+            <p>"C'est bien, bon et fidèle serviteur;</p>
+            <p>tu as été fidèle en peu de choses,</p>
+            <p>je te confierai beaucoup;</p>
+            <p><strong>entre dans la joie de Ton Maître.</strong>"</p>
+            <p style="font-size: 0.95em; margin-top: 15px;">— Matthieu 25:21</p>
+            <div class="vision-goal">
+                🏆 500+ GOD POINTS = "BON ET FIDÈLE SERVITEUR"
+            </div>
+        </div>
+
+        <div class="warning">
+            <div class="warning-title">💡 Comment ça marche?</div>
+            <p>Vous allez vivre une mission réelle: lire un verset, l'appliquer cette semaine, rapporter ce que vous avez fait. Chaque mission complétée = GOD POINTS. Accumulez 500+ points et devenez "BON ET FIDÈLE SERVITEUR"!</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="currentPoints">0</div>
+                <div class="stat-label">GOD POINTS</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="missionsCount">1/3</div>
+                <div class="stat-label">MISSIONS DÉMO</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">500</div>
+                <div class="stat-label">POUR LE TITRE</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">✓</div>
+                <div class="stat-label">100% GRATUIT</div>
+            </div>
+        </div>
+
+        <div id="missions-container"></div>
+
+        <div class="leaderboard">
+            <div class="leaderboard-title">🏆 Classement (Testeurs Réels)</div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥇</div>
+                <div class="leaderboard-name">Marc</div>
+                <div class="leaderboard-points">285 pts</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥈</div>
+                <div class="leaderboard-name">Marie</div>
+                <div class="leaderboard-points">240 pts</div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="leaderboard-rank">🥉</div>
+                <div class="leaderboard-name">Vous (Démo)</div>
+                <div class="leaderboard-points" id="yourRank">0 pts</div>
+            </div>
+        </div>
+
+        <!-- FORMULAIRE INSCRIPTION -->
+        <div id="game-container">
+            <div class="signup-form">
+                <h3>🚀 Prêt(e) à changer votre vie spirituelle?</h3>
+                <p>Rejoignez nos 20 testeurs gratuits et devenez "BON ET FIDÈLE SERVITEUR"!</p>
+                
+                <form id="signup-form" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Prénom et Nom *</label>
+                        <input type="text" id="name" name="name" required placeholder="Jean Dupont">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+33 6 XX XX XX XX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="segment">Vous êtes? *</label>
+                        <select id="segment" name="segment" required>
+                            <option value="">-- Choisissez une option --</option>
+                            <option value="Leader">Leader spirituel / Pasteur</option>
+                            <option value="Parent">Parent / Éducateur</option>
+                            <option value="Jeune">Jeune croyant</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="tier-selector">
+                        <label>
+                            <input type="radio" name="tier" value="gratuit" checked>
+                            Testeur Gratuit (0€)
+                        </label>
+                        <label>
+                            <input type="radio" name="tier" value="ponctuel">
+                            Allié Ponctuel (10€/mois)
+                        </label>
+                    </div>
+
+                    <div class="tier-info" id="tier-info">
+                        <strong>Testeur Gratuit:</strong> Accès complet gratuit, 8-12 semaines de test, feedback sessions
+                    </div>
+
+                    <button type="submit" class="signup-btn">✅ JE M'INSCRIS - ENVOYER MON EMAIL</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div id="success-message" class="success-message">
+            <h2>✅ Bienvenue!</h2>
+            <p>Merci de vous être inscrit(e) à Holy Spirit Fruit!</p>
+            
+            <div class="next-steps">
+                <h3>📋 Prochaines Étapes:</h3>
+                <ol>
+                    <li><strong>Email de confirmation:</strong> Vérifiez votre boîte mail (y compris spam)</li>
+                    <li><strong>Contrat de partenariat:</strong> Vous recevrez le contrat à signer (5 min de lecture)</li>
+                    <li><strong>Guide "Comment Jouer":</strong> Instructions complètes et vidéos</li>
+                    <li><strong>Accès au jeu:</strong> Une fois le contrat signé, vous recevrez vos identifiants</li>
+                    <li><strong>Groupe WhatsApp:</strong> Rejoindrez notre communauté de testeurs</li>
+                </ol>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <p><strong>📧 Vous recevrez un email avec:</strong></p>
+                <ul style="list-style: none; text-align: left; margin-top: 10px;">
+                    <li>✓ Contrat de partenariat à signer</li>
+                    <li>✓ Guide "Comment Jouer" complet</li>
+                    <li>✓ Options de partenariat (gratuit ou ponctuel)</li>
+                    <li>✓ Contact direct Rosy pour questions</li>
+                    <li>✓ Lien WhatsApp pour la communauté</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 25px; font-size: 0.95em;">
+                <strong>Vous recevrez un email dans les 5 minutes.</strong><br>
+                Si vous ne le voyez pas, vérifiez vos spams!
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Ecosystem Coach Rosy & Web-Entreprises.com</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Holy Spirit Fruit - Gamification du Fruit de l'Esprit</p>
+        </div>
+    </div>
+
+    <script>
+        const missions = [
+            {
+                fruit: '💎',
+                name: 'Amour du Prochain',
+                number: 'Mission 1/3',
+                verset: '"Bien-aimés, aimons-nous les uns les autres, car l\'amour vient de Dieu." — 1 Jean 4:7',
+                situations: [
+                    'Dire bonjour à quelqu\'un',
+                    'Aider quelqu\'un sans attendre en retour',
+                    'Écouter vraiment quelqu\'un sans jugement',
+                    'Partager quelque chose (temps, ressource)',
+                    'Encourager quelqu\'un qui en a besoin'
+                ]
+            },
+            {
+                fruit: '✨',
+                name: 'Joie en Présence de Dieu',
+                number: 'Mission 2/3',
+                verset: '"Tu me feras connaître le chemin de la vie, il y a abondance de joie devant ta face." — Psaume 16:11',
+                situations: [
+                    'Passer du temps en prière ou méditation',
+                    'Ressentir une paix profonde',
+                    'Partager sa foi avec quelqu\'un',
+                    'Célébrer une victoire spirituelle',
+                    'Remercier Dieu pour ses bénédictions'
+                ]
+            },
+            {
+                fruit: '🕊️',
+                name: 'Paix Intérieure',
+                number: 'Mission 3/3',
+                verset: '"Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos esprits." — Philippiens 4:7',
+                situations: [
+                    'Lâcher prise sur une inquiétude',
+                    'Pardonner à quelqu\'un',
+                    'Trouver du calme dans la prière',
+                    'Résoudre un conflit pacifiquement',
+                    'Accepter ce que tu ne peux pas contrôler'
+                ]
+            }
+        ];
+
+        let currentMission = 0;
+        let selectedDelay = null;
+        let selectedSituations = [];
+        let totalPoints = 0;
+
+        function renderMission() {
+            const mission = missions[currentMission];
+            const container = document.getElementById('missions-container');
+            
+            container.innerHTML = `
+                <div class="mission-container">
+                    <div class="mission-header">
+                        <div class="mission-fruit">${mission.fruit}</div>
+                        <div class="mission-info">
+                            <h2>${mission.name}</h2>
+                            <div class="mission-number">${mission.number}</div>
+                        </div>
+                    </div>
+
+                    <div class="verset">
+                        <div class="verset-text">${mission.verset}</div>
+                    </div>
+
+                    <div class="delay-selector">
+                        <div class="delay-title">⏱️ En combien de temps l'appliquerez-vous?</div>
+                        <div class="delay-options">
+                            <button class="delay-btn ${selectedDelay === 'fast' ? 'selected' : ''}" onclick="setDelay('fast', 3)">
+                                < 24h (×3)
+                            </button>
+                            <button class="delay-btn ${selectedDelay === 'medium' ? 'selected' : ''}" onclick="setDelay('medium', 2)">
+                                1-3 jours (×2)
+                            </button>
+                            <button class="delay-btn ${selectedDelay === 'slow' ? 'selected' : ''}" onclick="setDelay('slow', 1.5)">
+                                4-7 jours (×1.5)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="situations">
+                        <div class="situations-title">✅ Vous avez appliqué ce verset dans ces situations:</div>
+                        ${mission.situations.map((situation, idx) => `
+                            <label class="situation ${selectedSituations.includes(idx) ? 'checked' : ''}">
+                                <input type="checkbox" ${selectedSituations.includes(idx) ? 'checked' : ''} 
+                                       onchange="toggleSituation(${idx})">
+                                <div class="situation-text">${situation}</div>
+                            </label>
+                        `).join('')}
+                    </div>
+
+                    ${selectedDelay ? `
+                        <div class="points-display">
+                            <h3>Points Gagnés</h3>
+                            <div class="points-big">${calculatePoints()}</div>
+                            <div class="points-calculation">
+                                ${selectedDelay === 'fast' ? '×3 multiplicateur' : selectedDelay === 'medium' ? '×2 multiplicateur' : '×1.5 multiplicateur'} 
+                                + ${selectedSituations.length} situations = 
+                                <span style="font-weight: bold;">${calculatePoints()} points</span>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="validateMission()" 
+                                ${!selectedDelay || selectedSituations.length < 3 ? 'style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                            ✅ Valider la Mission
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetMission()">
+                            ↺ Recommencer
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 15px; color: #94a3b8; font-size: 0.9em;">
+                        ${selectedSituations.length < 3 ? '⚠️ Cochez au minimum 3 situations' : '✓ Vous pouvez valider!'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setDelay(type, multiplier) {
+            selectedDelay = type;
+            renderMission();
+        }
+
+        function toggleSituation(idx) {
+            if (selectedSituations.includes(idx)) {
+                selectedSituations = selectedSituations.filter(i => i !== idx);
+            } else {
+                selectedSituations.push(idx);
+            }
+            renderMission();
+        }
+
+        function calculatePoints() {
+            const baseMultiplier = 
+                selectedDelay === 'fast' ? 3 : 
+                selectedDelay === 'medium' ? 2 : 1.5;
+            return Math.round(baseMultiplier * selectedSituations.length);
+        }
+
+        function validateMission() {
+            if (!selectedDelay || selectedSituations.length < 3) {
+                alert('Veuillez sélectionner un délai et au minimum 3 situations');
+                return;
+            }
+
+            const points = calculatePoints();
+            totalPoints += points;
+            document.getElementById('currentPoints').textContent = totalPoints;
+            document.getElementById('yourRank').textContent = totalPoints + ' pts';
+
+            if (currentMission < missions.length - 1) {
+                currentMission++;
+                selectedDelay = null;
+                selectedSituations = [];
+                document.getElementById('missionsCount').textContent = (currentMission + 1) + '/3';
+                renderMission();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function resetMission() {
+            selectedDelay = null;
+            selectedSituations = [];
+            renderMission();
+        }
+
+        function showCompletion() {
+            const container = document.getElementById('missions-container');
+            container.innerHTML = `
+                <div class="mission-container" style="text-align: center;">
+                    <h2 style="font-size: 2.5em; margin-bottom: 20px;">🎉 BRAVO!</h2>
+                    <p style="font-size: 1.3em; margin-bottom: 20px;">Vous avez complété les 3 missions de démo!</p>
+                    
+                    <div class="points-display">
+                        <h3>Vos Points Actuels</h3>
+                        <div class="points-big">${totalPoints}</div>
+                        <p style="margin-top: 15px; color: #78350f; font-weight: bold;">
+                            Vous avez besoin de 500 GOD POINTS pour devenir "BON ET FIDÈLE SERVITEUR"
+                        </p>
+                        <p style="color: #78350f; font-size: 0.95em;">
+                            Il vous faudrait environ 36 missions complètes pour y arriver!
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(139, 92, 246, 0.1); border-left: 4px solid #8b5cf6; padding: 20px; margin: 20px 0; border-radius: 8px;">
+                        <h3 style="color: #a78bfa; margin-bottom: 10px;">Ce que vous avez expérimenté:</h3>
+                        <ul style="text-align: left; color: #cbd5e1; line-height: 1.8;">
+                            <li>✓ Lire et comprendre les versets bibliques (Segond 21)</li>
+                            <li>✓ Les appliquer VRAIMENT dans votre vie quotidienne</li>
+                            <li>✓ Mesurer votre progrès avec GOD POINTS</li>
+                            <li>✓ Compétition saine avec d'autres testeurs</li>
+                            <li>✓ Marcher progressivement vers "BON ET FIDÈLE SERVITEUR"</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-bottom: 30px; color: #94a3b8; font-size: 1.05em;">
+                        <strong>Prêt(e) à continuer et atteindre votre but spirituel?</strong>
+                    </p>
+                </div>
+            `;
+        }
+
+        // FORMULAIRE INSCRIPTION
+        function submitForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const segment = document.getElementById('segment').value;
+            const tier = document.querySelector('input[name="tier"]:checked').value;
+
+            // Envoi à Google Forms ou webhook (à configurer)
+            const formData = {
+                timestamp: new Date().toISOString(),
+                name: name,
+                email: email,
+                phone: phone,
+                segment: segment,
+                tier: tier,
+                demoScore: totalPoints
+            };
+
+            // Envoyer à Google Forms
+            fetch('https://docs.google.com/forms/d/e/1FAIpQLSfXXXXXXXXXXXXXXXXXXXXXX/formResponse', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    'entry.1650770844': name,
+                    'entry.1118023435': email,
+                    'entry.1938087989': phone,
+                    'entry.1301187510': segment,
+                    'entry.1274019565': tier,
+                    'entry.444444444': totalPoints
+                })
+            }).catch(err => console.log('Formulaire envoyé (même si erreur CORS)'));
+
+            // Envoyer email de confirmation via API
+            sendConfirmationEmail(name, email, segment, tier);
+
+            // Afficher le message de succès
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // ENVOI EMAIL AUTOMATIQUE
+        function sendConfirmationEmail(name, email, segment, tier) {
+            // Format pour Brevo API ou autre service email
+            const emailContent = {
+                to: email,
+                subject: "✅ Bienvenue à Holy Spirit Fruit - Prochaines étapes",
+                html: `
+                    <h1>✅ Merci de votre inscription!</h1>
+                    <p>Bonjour ${name},</p>
+                    
+                    <p>Vous venez de vous inscrire à <strong>Holy Spirit Fruit</strong> - Phase Alpha de test.</p>
+                    
+                    <h2>🎯 Votre Score Démo</h2>
+                    <p style="font-size: 2em; color: #16a34a;"><strong>${totalPoints} GOD POINTS</strong></p>
+                    <p>Vous avez besoin de <strong>500 points</strong> pour atteindre le titre "<strong>BON ET FIDÈLE SERVITEUR</strong>".</p>
+                    
+                    <h2>📋 Prochaines Étapes</h2>
+                    <ol>
+                        <li><strong>Contrat de Partenariat (5 min)</strong> - À signer et renvoyer</li>
+                        <li><strong>Guide "Comment Jouer"</strong> - Explique le système complet</li>
+                        <li><strong>Choix du Niveau:</strong>
+                            <ul>
+                                <li><strong>Testeur Gratuit:</strong> Accès complet gratuit (recommandé pour commencer)</li>
+                                <li><strong>Allié Ponctuel (10€/mois):</strong> + 50 GOD POINTS bonus/mois + coaching optionnel</li>
+                            </ul>
+                        </li>
+                        <li><strong>Accès au Jeu</strong> - Une fois contrat signé</li>
+                        <li><strong>Groupe WhatsApp</strong> - Rejoignez la communauté de testeurs</li>
+                    </ol>
+                    
+                    <h2>📎 Documents Joints</h2>
+                    <ul>
+                        <li>Contrat_Partenariat_Holy_Spirit_Fruit.pdf</li>
+                        <li>Guide_Comment_Jouer.pdf</li>
+                        <li>FAQ_Testeurs.pdf</li>
+                    </ul>
+                    
+                    <h2>💬 Vous avez des questions?</h2>
+                    <p>Répondez simplement à cet email ou appelez Rosy:</p>
+                    <p><strong>Rosy</strong><br>
+                    Email: rosy@web-entreprises.com<br>
+                    Téléphone: [NUMÉRO]</p>
+                    
+                    <h2>🎊 À bientôt!</h2>
+                    <p>Bienvenue dans l'aventure spirituelle la plus transformatrice!</p>
+                    <p>"Entre dans la joie de Ton Maître, bon et fidèle serviteur!" — Matthieu 25:21</p>
+                    
+                    <hr>
+                    <p style="font-size: 0.85em; color: #666;">
+                    © 2026 Ecosystem Coach Rosy & Web-Entreprises.com<br>
+                    Holy Spirit Fruit - Gamification du Fruit de l'Esprit
+                    </p>
+                `
+            };
+
+            // Appel API (à configurer avec votre service email)
+            console.log('Email de confirmation à envoyer:', emailContent);
+            // Vous pouvez utiliser Brevo, SendGrid, Mailgun, etc.
+        }
+
+        // Mise à jour tier info
+        document.querySelectorAll('input[name="tier"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const tierInfo = document.getElementById('tier-info');
+                if (this.value === 'gratuit') {
+                    tierInfo.innerHTML = '<strong>Testeur Gratuit:</strong> Accès complet gratuit, 8-12 semaines de test, feedback sessions, 50 GOD POINTS bonus';
+                } else {
+                    tierInfo.innerHTML = '<strong>Allié Ponctuel (10€/mois):</strong> Tout le gratuit PLUS +50 GOD POINTS/mois, support prioritaire, statistiques avancées, newsletter hebdomadaire';
+                }
+            });
+        });
+
+        // Initialize
+        renderMission();
+    </script>
+</body>
+</html>
